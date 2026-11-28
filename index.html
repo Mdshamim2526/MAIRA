@@ -60,9 +60,12 @@ body{background:radial-gradient(ellipse at 50% 18%,#153c58 0%,#0b1729 48%,#070b1
 .welcome,.settings-panel,.language,.composer,.action{background:linear-gradient(135deg,#102a43,#17213b);border-color:#28536d}
 @media(max-width:420px){.maira-hero{min-height:370px}.maira-portrait{transform:scale(.9)}.maira-hero-copy h2{font-size:17px}}
 
+
+/* ChatGPT-style chat screen and slide-out settings drawer */
+.app{width:min(100%,980px);padding:14px 18px}#home-view{display:flex;flex-direction:column;gap:16px}#chat-view{display:none;flex:1;min-height:65vh;flex-direction:column;gap:12px}#chat-view.active{display:flex}#home-view.hidden{display:none}.chat-topbar{display:flex;align-items:center;gap:10px;padding:8px 0}.chat-topbar button{min-height:40px}#chat-view .chat{flex:1;min-height:42vh;padding:14px 4px;overflow-y:auto}#chat-view .composer{position:sticky;bottom:10px;display:flex;flex-wrap:nowrap;align-items:flex-end;border-radius:24px;padding:9px;background:#101c30ee;box-shadow:0 8px 28px #0007;backdrop-filter:blur(14px)}#chat-view textarea{min-height:44px;max-height:150px;resize:none}.drawer-backdrop{position:fixed;inset:0;background:#02071199;z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}.drawer-backdrop.open{opacity:1;pointer-events:auto}.settings-panel.drawer{position:fixed;z-index:41;right:0;top:0;bottom:0;width:min(370px,88vw);overflow-y:auto;border:0;border-left:1px solid #28536d;border-radius:22px 0 0 22px;padding:22px;background:#0d1b2df5;box-shadow:-18px 0 55px #0008;transform:translateX(105%);transition:transform .28s ease}.settings-panel.drawer.open{transform:translateX(0)}.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.drawer-head h3{margin:0}.drawer-account{padding:13px;margin:14px 0;border:1px solid #28536d;border-radius:14px;background:#122840}.drawer-account button{min-height:40px;margin-top:10px}#account-bar{display:none!important}@media(max-width:560px){.app{padding:10px 12px}#chat-view .composer{gap:5px}#chat-view .composer button{padding:0 10px}.image-pick{padding:0 9px}}
 </style></head>
 <body><div class="app">
-<header><div class="logo" role="img" aria-label="MAIRA logo">M</div><div><h1>MAIRA</h1><p>তোমার বাংলা সহকারী</p></div><button type="button" class="settings-toggle" id="settings-toggle" aria-expanded="false" aria-controls="settings-panel">⚙️ সেটিংস</button></header>
+<header><div class="logo" role="img" aria-label="MAIRA logo">M</div><div><h1>MAIRA</h1><p>তোমার বাংলা সহকারী</p></div><button type="button" class="settings-toggle" id="settings-toggle" aria-expanded="false" aria-controls="settings-panel">☰ সেটিংস</button></header>
 
 <section class="auth-shell" id="auth-shell" aria-labelledby="auth-title">
  <h2 id="auth-title">MAIRA-তে স্বাগতম 💜</h2><p class="auth-help">ইমেইল দিয়ে প্রবেশ করো অথবা নতুন অ্যাকাউন্ট তৈরি করো।</p>
@@ -77,8 +80,9 @@ body{background:radial-gradient(ellipse at 50% 18%,#153c58 0%,#0b1729 48%,#070b1
  <div class="auth-actions"><button type="button" id="reset-password">পাসওয়ার্ড ভুলে গেছ?</button></div>
  <p class="auth-message" id="auth-message" role="status" aria-live="polite">Firebase লগইন প্রস্তুত।</p>
 </section>
-<div id="account-bar"><span id="account-email"></span><button type="button" id="logout-button">লগআউট</button></div>
+
 <main>
+<div id="home-view">
 <section class="avatar-stage maira-hero" aria-label="MAIRA futuristic AI companion">
  <div class="avatar-glow"></div>
  <div class="maira-orbit orbit-one"></div><div class="maira-orbit orbit-two"></div>
@@ -87,10 +91,13 @@ body{background:radial-gradient(ellipse at 50% 18%,#153c58 0%,#0b1729 48%,#070b1
  <div class="avatar-caption">● ONLINE · READY TO TALK</div>
 </section>
 <section class="home-shortcuts" aria-label="Quick actions"><button type="button" id="home-voice"><span>◉</span>Voice Assistant</button><button type="button" id="home-chat"><span>▤</span>Open Chat</button><button type="button" id="home-settings"><span>⚙</span>Settings</button></section>
-<section class="welcome"><h2>হ্যালো! আমি MAIRA 💜</h2><p>MAIRA-র মূল ইন্টারফেস বাংলায় থাকবে। ভাষা নির্বাচন করে অন্য ভাষায় কথা বলার ইনপুট পরীক্ষা করতে পারো।</p></section>
+<section class="welcome"><h2>হ্যালো! আমি MAIRA 💜</h2><p>Open Chat চাপলে আলাদা চ্যাট স্ক্রিনে কথা বলতে পারবে।</p></section>
+</div>
+<section id="chat-view"><div class="chat-topbar"><button type="button" id="back-home" class="secondary">← হোম</button><strong>MAIRA Chat</strong></div>
 
-<section class="settings-panel" id="settings-panel" hidden>
-<h3 class="settings-title">মাইরা সেটিংস</h3>
+<div class="drawer-backdrop" id="drawer-backdrop"></div><section class="settings-panel drawer" id="settings-panel" aria-label="Settings">
+<div class="drawer-head"><h3 class="settings-title">মাইরা সেটিংস</h3><button type="button" id="close-settings" class="secondary">✕</button></div>
+<div class="drawer-account"><strong>Account</strong><div id="drawer-account-email" class="setting-help">লগইন করা নেই</div><button type="button" id="logout-button" class="secondary">লগআউট</button></div>
 <div class="settings-grid">
 <label class="setting-card">🎨 Appearance <select id="theme-setting"><option value="purple">Purple</option><option value="dark">Dark</option><option value="light">Light</option></select></label>
 <label class="setting-card">🌐 Language <select id="language"><option value="bn-BD">বাংলা</option><option value="en-US">English</option><option value="hi-IN">हिन्दी</option><option value="ar-SA">العربية</option><option value="ur-PK">اردو</option><option value="es-ES">Español</option><option value="fr-FR">Français</option><option value="de-DE">Deutsch</option><option value="zh-CN">中文</option><option value="ja-JP">日本語</option><option value="ko-KR">한국어</option><option value="pt-BR">Português</option><option value="ru-RU">Русский</option><option value="it-IT">Italiano</option><option value="tr-TR">Türkçe</option></select></label>
@@ -104,7 +111,7 @@ body{background:radial-gradient(ellipse at 50% 18%,#153c58 0%,#0b1729 48%,#070b1
 </section>
 <section id="chat" class="chat" aria-live="polite"><div class="msg bot">হাই! 😊 আমি MAIRA। ডিফল্ট ভাষা বাংলা। ভাষা বেছে মাইক্রোফোনে কথা বলার সুবিধা যোগ করা হয়েছে। AI সার্ভার সংযুক্ত করা হয়েছে; সার্ভার চালু ও API key সেট থাকলে প্রশ্নের উত্তর দিতে পারব।</div></section>
 <div id="image-preview" class="image-preview" hidden><img id="selected-image" alt="নির্বাচিত ছবির প্রিভিউ"><p id="image-name">ছবি নির্বাচন করা হয়েছে</p><button type="button" id="remove-image" class="secondary">সরাও</button></div><form id="chat-form" class="composer"><input id="image-input" type="file" accept="image/*" hidden><label class="image-pick" for="image-input">📷 ছবি বাছাই</label><textarea id="chat-input" rows="1" placeholder="এখানে লিখে পাঠাও…" aria-label="মেসেজ লিখুন"></textarea><button type="button" id="mic" class="secondary" aria-label="ভয়েস ইনপুট">🎙</button><button type="submit" id="send">পাঠাও</button></form>
-<p class="note" id="status">ভয়েস সুবিধা ব্রাউজার ও ফোনে থাকা ভাষার সাপোর্টের ওপর নির্ভর করে। মাইক্রোফোনের অনুমতি লাগতে পারে।</p>
+<p class="note" id="status">মেসেজ লিখে পাঠাও অথবা মাইক্রোফোনে কথা বলো।</p></section>
 </main></div>
 <script>
 const form=document.getElementById('chat-form'),input=document.getElementById('chat-input'),chat=document.getElementById('chat'),status=document.getElementById('status'),mic=document.getElementById('mic'),language=document.getElementById('language'),send=document.getElementById('send');
@@ -163,10 +170,15 @@ const imageInput=document.getElementById('image-input'),imagePreview=document.ge
 imageInput.addEventListener('change',()=>{const file=imageInput.files&&imageInput.files[0];if(!file)return;if(!file.type.startsWith('image/')){status.textContent='অনুগ্রহ করে একটি ছবি নির্বাচন করো।';imageInput.value='';return;}if(selectedImageUrl)URL.revokeObjectURL(selectedImageUrl);selectedImageUrl=URL.createObjectURL(file);selectedImage.src=selectedImageUrl;imageName.textContent=file.name;imagePreview.hidden=false;status.textContent='ছবি নির্বাচন হয়েছে। AI এডিটিং সংযোগ যোগ হলে নির্দেশ দিয়ে এডিট করা যাবে।';});
 document.getElementById('remove-image').addEventListener('click',()=>{if(selectedImageUrl)URL.revokeObjectURL(selectedImageUrl);selectedImageUrl=null;selectedImage.removeAttribute('src');imageInput.value='';imagePreview.hidden=true;status.textContent='ছবি সরানো হয়েছে।';});
 document.getElementById('home-voice').addEventListener('click',()=>document.getElementById('mic').click());
-document.getElementById('home-chat').addEventListener('click',()=>{input.focus();document.getElementById('chat').scrollIntoView({behavior:'smooth',block:'start'});});
-document.getElementById('home-settings').addEventListener('click',()=>{settingsPanel.hidden=false;settingsToggle.setAttribute('aria-expanded','true');settingsPanel.scrollIntoView({behavior:'smooth',block:'center'});});
+document.getElementById('home-chat').addEventListener('click',()=>{document.getElementById('home-view').classList.add('hidden');document.getElementById('chat-view').classList.add('active');input.focus();});
+document.getElementById('back-home').addEventListener('click',()=>{document.getElementById('chat-view').classList.remove('active');document.getElementById('home-view').classList.remove('hidden');});
+document.getElementById('home-settings').addEventListener('click',openSettings);
 const settingsToggle=document.getElementById('settings-toggle'),settingsPanel=document.getElementById('settings-panel');
-settingsToggle.addEventListener('click',()=>{const open=settingsPanel.hidden;settingsPanel.hidden=!open;settingsToggle.setAttribute('aria-expanded',String(open));});
+function openSettings(){settingsPanel.classList.add('open');document.getElementById('drawer-backdrop').classList.add('open');settingsToggle.setAttribute('aria-expanded','true');}
+function closeSettings(){settingsPanel.classList.remove('open');document.getElementById('drawer-backdrop').classList.remove('open');settingsToggle.setAttribute('aria-expanded','false');}
+settingsToggle.addEventListener('click',openSettings);
+document.getElementById('close-settings').addEventListener('click',closeSettings);
+document.getElementById('drawer-backdrop').addEventListener('click',closeSettings);
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}
 function addMessage(text,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;chat.appendChild(el);el.scrollIntoView({behavior:'smooth',block:'nearest'});}
 function speak(text){if(voiceSetting.value==='off')return;if(!('speechSynthesis'in window)){status.textContent='এই ব্রাউজারে কণ্ঠে উত্তর দেওয়ার সুবিধা নেই।';return;}window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang=language.value;const voices=window.speechSynthesis.getVoices();const prefix=language.value.toLowerCase().split('-')[0];const voice=voices.find(v=>v.lang.toLowerCase().startsWith(prefix));if(voice)utterance.voice=voice;utterance.onerror=()=>status.textContent='এই ভাষার কণ্ঠ ফোনে পাওয়া যায়নি।';window.speechSynthesis.speak(utterance);}
@@ -184,7 +196,7 @@ let mode="login",auth=null;
 function showMessage(t,err=false){message.textContent=t;message.style.color=err?"#ffb4c2":"var(--muted)";}
 function setMode(next){mode=next;const s=mode==="signup";nameField.hidden=!s;nameField.required=s;passwordField.autocomplete=s?"new-password":"current-password";submitButton.textContent=s?"অ্যাকাউন্ট তৈরি করো":"লগইন";loginTab.setAttribute("aria-pressed",String(!s));signupTab.setAttribute("aria-pressed",String(s));showMessage(s?"নতুন অ্যাকাউন্টের জন্য নাম, ইমেইল ও পাসওয়ার্ড দাও।":"ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করো।");}
 loginTab.addEventListener("click",()=>setMode("login"));signupTab.addEventListener("click",()=>setMode("signup"));
-try{const app=initializeApp(firebaseConfig);auth=getAuth(app);onAuthStateChanged(auth,user=>{const yes=!!user;authShell.style.display=yes?"none":"block";main.style.display=yes?"flex":"none";accountBar.style.display=yes?"flex":"none";if(user)document.getElementById("account-email").textContent=(user.displayName?user.displayName+" · ":"")+user.email;});}catch(e){showMessage("Firebase চালু করা যায়নি: "+e.message,true);}
+try{const app=initializeApp(firebaseConfig);auth=getAuth(app);onAuthStateChanged(auth,user=>{const yes=!!user;authShell.style.display=yes?"none":"block";main.style.display=yes?"flex":"none";accountBar.style.display=yes?"flex":"none";if(user)document.getElementById("drawer-account-email").textContent=(user.displayName?user.displayName+" · ":"")+user.email;});}catch(e){showMessage("Firebase চালু করা যায়নি: "+e.message,true);}
 form.addEventListener("submit",async e=>{e.preventDefault();if(!auth){showMessage("Firebase সংযোগ নেই।",true);return;}submitButton.disabled=true;try{if(mode==="signup"){const cr=await createUserWithEmailAndPassword(auth,emailField.value.trim(),passwordField.value);const n=nameField.value.trim();if(n)await updateProfile(cr.user,{displayName:n});showMessage("অ্যাকাউন্ট তৈরি হয়েছে।");}else{await signInWithEmailAndPassword(auth,emailField.value.trim(),passwordField.value);showMessage("লগইন সফল হয়েছে।");}}catch(e){const m={"auth/email-already-in-use":"এই ইমেইলে অ্যাকাউন্ট আছে।","auth/invalid-email":"ইমেইল সঠিক নয়।","auth/weak-password":"পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।","auth/invalid-credential":"ইমেইল বা পাসওয়ার্ড মিলছে না।","auth/too-many-requests":"কিছুক্ষণ পরে আবার চেষ্টা করো।"};showMessage(m[e.code]||e.message,true);}finally{submitButton.disabled=false;}});
 document.getElementById("google-login").addEventListener("click",async()=>{if(!auth){showMessage("Firebase সংযোগ নেই।",true);return;}try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){showMessage(e.message,true);}});
 document.getElementById("reset-password").addEventListener("click",async()=>{if(!auth)return;const email=emailField.value.trim();if(!email){showMessage("আগে ইমেইল লিখো।",true);return;}try{await sendPasswordResetEmail(auth,email);showMessage("রিসেট লিংক ইমেইলে পাঠানো হয়েছে।");}catch(e){showMessage(e.message,true);}});
