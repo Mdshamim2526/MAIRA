@@ -202,7 +202,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSetting
 // MAIRA camera scanner: QR/barcodes via BarcodeDetector, document text via Tesseract OCR.
 const scannerPanel=document.getElementById('scanner-panel'),scannerVideo=document.getElementById('scanner-video'),scannerCanvas=document.getElementById('scanner-canvas'),scannerResult=document.getElementById('scanner-result'),scannerHelp=document.getElementById('scanner-help');
 let scannerStream=null,scannerMode='code',scannerLoop=null,scannerText='';
-function scannerShow(){scannerSetMode('code');scannerPanel.classList.add('open');scannerResult.textContent='এখানে স্ক্যান করা কোড বা ডকুমেন্টের লেখা দেখা যাবে।';scannerSetStatus('ক্যামেরা চালু করার অপেক্ষায়');}
+function scannerShow(){scannerSetMode('code');scannerPanel.classList.add('open');scannerResult.textContent='এখানে স্ক্যান করা কোড বা ডকুমেন্টের লেখা দেখা যাবে।';scannerSetStatus('ক্যামেরার অনুমতি নিয়ে অটো-স্ক্যান চালু হচ্ছে…');scannerStart();}
 function scannerSetStatus(message,active=false){const el=document.getElementById('scanner-status');if(el){el.lastElementChild.textContent=message;el.querySelector('.scanner-status-dot').style.background=active?'#56e6c4':'#e5b85b';}}
 function scannerHide(){scannerPanel.classList.remove('open');scannerStop();}
 function scannerStop(){if(scannerLoop){clearInterval(scannerLoop);scannerLoop=null;}if(scannerStream){scannerStream.getTracks().forEach(t=>t.stop());scannerStream=null;}scannerVideo.srcObject=null;}
