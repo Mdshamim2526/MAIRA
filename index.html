@@ -171,11 +171,23 @@ document.getElementById('home-voice').addEventListener('click',()=>document.getE
 document.getElementById('home-chat').addEventListener('click',()=>{document.getElementById('home-view').classList.add('hidden');document.getElementById('chat-view').classList.add('active');input.focus();});
 document.getElementById('back-home').addEventListener('click',()=>{document.getElementById('chat-view').classList.remove('active');document.getElementById('home-view').classList.remove('hidden');});
 const settingsToggle=document.getElementById('settings-toggle'),settingsPanel=document.getElementById('settings-panel');
-function openSettings(){settingsPanel.classList.add('open');document.getElementById('drawer-backdrop').classList.add('open');settingsToggle.setAttribute('aria-expanded','true');}
-function closeSettings(){settingsPanel.classList.remove('open');document.getElementById('drawer-backdrop').classList.remove('open');settingsToggle.setAttribute('aria-expanded','false');}
+function openSettings(){
+ if(!settingsPanel || !settingsToggle) return;
+ settingsPanel.classList.add('open');
+ document.getElementById('drawer-backdrop').classList.add('open');
+ settingsToggle.setAttribute('aria-expanded','true');
+}
+function closeSettings(){
+ if(!settingsPanel || !settingsToggle) return;
+ settingsPanel.classList.remove('open');
+ document.getElementById('drawer-backdrop').classList.remove('open');
+ settingsToggle.setAttribute('aria-expanded','false');
+}
 settingsToggle.addEventListener('click',openSettings);
+settingsToggle.addEventListener('touchend',function(e){e.preventDefault();openSettings();},{passive:false});
 document.getElementById('close-settings').addEventListener('click',closeSettings);
 document.getElementById('drawer-backdrop').addEventListener('click',closeSettings);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSettings();});
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}
 function addMessage(text,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;chat.appendChild(el);el.scrollIntoView({behavior:'smooth',block:'nearest'});}
 function speak(text,force=false){if((voiceSetting.value==='off'&&!force)||!('speechSynthesis'in window))return false;window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang=language.value;const voices=window.speechSynthesis.getVoices();const prefix=language.value.toLowerCase().split('-')[0];const voice=voices.find(v=>v.lang.toLowerCase().startsWith(prefix));if(voice)utterance.voice=voice;utterance.onend=()=>{if(voiceConversation){voiceBusy=false;startVoiceListening();}};utterance.onerror=()=>{status.textContent='এই ভাষার কণ্ঠ ফোনে পাওয়া যায়নি।';if(voiceConversation){voiceBusy=false;startVoiceListening();}};window.speechSynthesis.speak(utterance);return true;}
