@@ -38,7 +38,7 @@ body{background:radial-gradient(ellipse at 50% 18%,#153c58 0%,#0b1729 48%,#070b1
 .maira-hero .avatar-glow{width:220px;height:220px;background:#20d9ee55;filter:blur(42px)}
 .maira-orbit{position:absolute;border:1px solid #55eaff88;border-radius:50%;transform:rotate(-25deg);width:270px;height:82px;z-index:1}
 .orbit-two{width:310px;height:105px;transform:rotate(28deg);border-color:#9c9cff66}
-.maira-robot{position:relative;z-index:2;width:210px;height:235px;display:flex;align-items:center;flex-direction:column;padding-top:28px;filter:drop-shadow(0 0 17px #27dff077);animation:mairaFloat 4s ease-in-out infinite}
+.maira-portrait{position:relative;z-index:2;width:230px;height:260px;display:grid;place-items:end center;filter:drop-shadow(0 0 22px #27dff088);animation:mairaFloat 4s ease-in-out infinite}.maira-portrait svg{width:100%;height:100%;overflow:visible}
 .robot-antenna{height:19px;width:4px;background:#9effff;position:relative;border-radius:4px;box-shadow:0 0 12px #42eaff}
 .robot-antenna:before{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:#cfffff;top:-7px;left:-4px;box-shadow:0 0 13px #28eaff}
 .robot-head{position:relative;width:145px;height:124px;margin-top:0;border-radius:48% 48% 43% 43%;background:linear-gradient(145deg,#d7ffff 0%,#62bfd3 25%,#23648d 68%,#102c53 100%);border:2px solid #9cffff;box-shadow:inset -12px -13px 20px #071b3b,inset 8px 7px 15px #fff9,0 0 24px #27dfff88}
@@ -58,7 +58,7 @@ body{background:radial-gradient(ellipse at 50% 18%,#153c58 0%,#0b1729 48%,#070b1
 .home-shortcuts button{min-height:72px;border:1px solid #28647b;background:linear-gradient(145deg,#122e47,#111a31);color:#eafaff;border-radius:17px;box-shadow:inset 0 1px #b2ffff22,0 5px 18px #0005;font-size:13px}
 .home-shortcuts button span{display:block;font-size:22px;color:#57efff;margin-bottom:5px}
 .welcome,.settings-panel,.language,.composer,.action{background:linear-gradient(135deg,#102a43,#17213b);border-color:#28536d}
-@media(max-width:420px){.maira-hero{min-height:370px}.maira-robot{transform:scale(.9)}.maira-hero-copy h2{font-size:17px}}
+@media(max-width:420px){.maira-hero{min-height:370px}.maira-portrait{transform:scale(.9)}.maira-hero-copy h2{font-size:17px}}
 
 </style></head>
 <body><div class="app">
@@ -82,7 +82,7 @@ body{background:radial-gradient(ellipse at 50% 18%,#153c58 0%,#0b1729 48%,#070b1
 <section class="avatar-stage maira-hero" aria-label="MAIRA futuristic AI companion">
  <div class="avatar-glow"></div>
  <div class="maira-orbit orbit-one"></div><div class="maira-orbit orbit-two"></div>
- <div class="maira-robot" aria-hidden="true"><div class="robot-antenna"></div><div class="robot-head"><div class="robot-eyes"><i></i><i></i></div><div class="robot-smile"></div><span class="robot-ear ear-left"></span><span class="robot-ear ear-right"></span></div><div class="robot-neck"></div><div class="robot-body"></div></div>
+ <div class="maira-portrait" role="img" aria-label="MAIRA AI-এর মেয়ের অবতার"><svg viewBox="0 0 240 270" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hair" x2="1" y2="1"><stop stop-color="#17152f"/><stop offset=".55" stop-color="#49316f"/><stop offset="1" stop-color="#17152f"/></linearGradient><linearGradient id="skin" x2=".8" y2="1"><stop stop-color="#ffe0d2"/><stop offset="1" stop-color="#d99a91"/></linearGradient><linearGradient id="dress" x2="1" y2="1"><stop stop-color="#b18cff"/><stop offset="1" stop-color="#5733a5"/></linearGradient></defs><ellipse cx="120" cy="254" rx="82" ry="12" fill="#37eaff" opacity=".22"/><path d="M36 250Q36 176 72 160L89 145H151L169 160Q204 180 205 250Z" fill="url(#dress)" stroke="#b9a0ff" stroke-width="2"/><path d="M49 161Q28 99 55 39Q79 0 132 12Q204 17 198 100L187 180L162 151L78 166Z" fill="url(#hair)"/><path d="M76 72Q76 34 119 31Q163 32 166 75L160 132Q151 166 120 169Q87 164 79 130Z" fill="url(#skin)" stroke="#f5c3bc" stroke-width="1.5"/><path d="M75 83Q64 35 112 23Q166 18 178 70Q151 54 132 57Q102 58 75 83Z" fill="url(#hair)"/><path d="M79 87Q61 111 78 151Q56 139 58 97Z" fill="url(#hair)"/><path d="M163 79Q183 112 162 156Q190 139 184 92Z" fill="url(#hair)"/><ellipse cx="101" cy="101" rx="7" ry="5" fill="#30203c"/><ellipse cx="140" cy="101" rx="7" ry="5" fill="#30203c"/><path d="M91 91Q101 85 110 91M130 91Q140 85 150 91" fill="none" stroke="#55354b" stroke-width="3" stroke-linecap="round"/><path d="M117 111Q112 124 120 125" fill="none" stroke="#bd817b" stroke-width="2" stroke-linecap="round"/><path d="M105 139Q120 151 137 138" fill="none" stroke="#a94f70" stroke-width="3" stroke-linecap="round"/><circle cx="177" cy="89" r="7" fill="#83f7ff"/><path d="M177 76L180 85L189 89L180 93L177 102L173 93L165 89L173 85Z" fill="#b9a0ff"/><path d="M85 180Q120 204 155 180" fill="none" stroke="#e4d9ff" stroke-width="3" opacity=".8"/></svg></div>
  <div class="maira-hero-copy"><small>YOUR PERSONAL AI</small><h2>HELLO, I'M MAIRA</h2><p>তোমার নিজের AI সহকারী</p></div>
  <div class="avatar-caption">● ONLINE · READY TO TALK</div>
 </section>
