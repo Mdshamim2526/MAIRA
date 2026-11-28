@@ -55,7 +55,7 @@ body{background:radial-gradient(ellipse at 50% 18%,#153c58 0%,#0b1729 48%,#070b1
 .maira-hero-copy p{font-size:13px;margin:0;color:#c4e4f3}
 .maira-hero .avatar-caption{font-size:10px;letter-spacing:2px;color:#83fff1;bottom:13px}
 .home-shortcuts{gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.home-shortcuts button{min-height:72px;border:1px solid #28647b;background:linear-gradient(145deg,#122e47,#111a31);color:#eafaff;border-radius:17px;box-shadow:inset 0 1px #b2ffff22,0 5px 18px #0005;font-size:13px}
+.home-shortcuts button{min-width:0;min-height:72px;border:1px solid #28647b;background:linear-gradient(145deg,#122e47,#111a31);color:#eafaff;border-radius:17px;box-shadow:inset 0 1px #b2ffff22,0 5px 18px #0005;font-size:13px}
 .home-shortcuts button span{display:block;font-size:22px;color:#57efff;margin-bottom:5px}.home-chat-button{width:100%;min-height:64px;border:1px solid #28647b;background:linear-gradient(145deg,#122e47,#111a31);color:#eafaff;border-radius:17px;box-shadow:inset 0 1px #b2ffff22,0 5px 18px #0005;font-size:13px}.home-chat-button span{display:block;font-size:22px;color:#57efff;margin-bottom:5px}
 .welcome,.settings-panel,.language,.composer,.action{background:linear-gradient(135deg,#102a43,#17213b);border-color:#28536d}
 @media(max-width:420px){.maira-hero{min-height:370px}.maira-portrait{transform:scale(.9)}.maira-hero-copy h2{font-size:17px}.home-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.home-shortcuts button{padding:8px 4px;font-size:11px;min-width:0}.home-shortcuts button span{font-size:20px}}
@@ -90,7 +90,7 @@ body{background:radial-gradient(ellipse at 50% 18%,#153c58 0%,#0b1729 48%,#070b1
  <div class="maira-hero-copy"><small>YOUR PERSONAL AI</small><h2>HELLO, I'M MAIRA</h2><p>তোমার নিজের AI সহকারী</p></div>
  <div class="avatar-caption">● ONLINE · READY TO TALK</div>
 </section>
-<section class="home-shortcuts" aria-label="Quick actions"><button type="button" id="home-settings"><span>⚙</span>সেটিংস</button><button type="button" id="home-voice"><span>◉</span>Voice Assistant</button><button type="button" id="home-scanner"><span>▦</span>স্ক্যানার</button></section><button type="button" id="home-chat" class="home-chat-button"><span>▤</span>Open Chat</button>
+<section class="home-shortcuts" aria-label="Quick actions"><button type="button" id="home-chat"><span>▤</span>চ্যাট</button><button type="button" id="home-voice"><span>◉</span>ভয়েস</button><button type="button" id="home-scanner"><span>▦</span>স্ক্যানার</button></section>
 
 </div>
 <section id="chat-view"><div class="chat-topbar"><button type="button" id="back-home" class="secondary">← হোম</button><strong>MAIRA Chat</strong></div>
@@ -169,7 +169,6 @@ const imageInput=document.getElementById('image-input'),imagePreview=document.ge
 imageInput.addEventListener('change',()=>{const file=imageInput.files&&imageInput.files[0];if(!file)return;if(!file.type.startsWith('image/')){status.textContent='অনুগ্রহ করে একটি ছবি নির্বাচন করো।';imageInput.value='';return;}if(selectedImageUrl)URL.revokeObjectURL(selectedImageUrl);selectedImageUrl=URL.createObjectURL(file);selectedImage.src=selectedImageUrl;imageName.textContent=file.name;imagePreview.hidden=false;status.textContent='ছবি নির্বাচন হয়েছে। AI এডিটিং সংযোগ যোগ হলে নির্দেশ দিয়ে এডিট করা যাবে।';});
 document.getElementById('remove-image').addEventListener('click',()=>{if(selectedImageUrl)URL.revokeObjectURL(selectedImageUrl);selectedImageUrl=null;selectedImage.removeAttribute('src');imageInput.value='';imagePreview.hidden=true;status.textContent='ছবি সরানো হয়েছে।';});
 document.getElementById('home-voice').addEventListener('click',()=>document.getElementById('voice-chat-toggle').click());
-document.getElementById('home-settings').addEventListener('click',openSettings);
 document.getElementById('home-scanner').addEventListener('click',scannerShow);
 document.getElementById('home-chat').addEventListener('click',()=>{document.getElementById('home-view').classList.add('hidden');document.getElementById('chat-view').classList.add('active');input.focus();});
 document.getElementById('back-home').addEventListener('click',()=>{document.getElementById('chat-view').classList.remove('active');document.getElementById('home-view').classList.remove('hidden');});
