@@ -95,6 +95,9 @@ body{background:radial-gradient(ellipse at 50% 18%,#153c58 0%,#0b1729 48%,#070b1
 </div>
 <section id="chat-view"><div class="chat-topbar"><button type="button" id="back-home" class="secondary">← হোম</button><strong>MAIRA Chat</strong></div>
 
+<section id="chat" class="chat" aria-live="polite"></section>
+<div id="image-preview" class="image-preview" hidden><img id="selected-image" alt="নির্বাচিত ছবির প্রিভিউ"><p id="image-name">ছবি নির্বাচন করা হয়েছে</p><button type="button" id="remove-image" class="secondary">সরাও</button></div><form id="chat-form" class="composer"><input id="image-input" type="file" accept="image/*" hidden><label class="image-pick" for="image-input">📷 ছবি বাছাই</label><textarea id="chat-input" rows="1" placeholder="এখানে লিখে পাঠাও…" aria-label="মেসেজ লিখুন"></textarea><button type="button" id="mic" class="secondary" aria-label="ভয়েস ইনপুট">🎙</button><button type="button" id="voice-chat-toggle" class="secondary" aria-pressed="false">🔊 কথা বলি</button><button type="submit" id="send">পাঠাও</button></form>
+<p class="note" id="status">মেসেজ লিখে পাঠাও অথবা মাইক্রোফোনে কথা বলো।</p></section>
 <div class="drawer-backdrop" id="drawer-backdrop"></div><section class="settings-panel drawer" id="settings-panel" aria-label="Settings">
 <div class="drawer-head"><h3 class="settings-title">মাইরা সেটিংস</h3><button type="button" id="close-settings" class="secondary">✕</button></div>
 <div class="drawer-account"><strong>Account</strong><div id="drawer-account-email" class="setting-help">লগইন করা নেই</div><button type="button" id="logout-button" class="secondary">লগআউট</button></div>
@@ -109,9 +112,7 @@ body{background:radial-gradient(ellipse at 50% 18%,#153c58 0%,#0b1729 48%,#070b1
 <div class="language" style="margin-top:12px"><button type="button" id="speak-test" class="secondary">🔊 কণ্ঠ পরীক্ষা</button><button type="button" id="clear-chat" class="secondary">🗑️ Clear chat</button></div>
 <p class="setting-help" id="settings-status" aria-live="polite">সেটিংস এই ব্রাউজারে সংরক্ষিত হবে।</p>
 </section>
-<section id="chat" class="chat" aria-live="polite"></section>
-<div id="image-preview" class="image-preview" hidden><img id="selected-image" alt="নির্বাচিত ছবির প্রিভিউ"><p id="image-name">ছবি নির্বাচন করা হয়েছে</p><button type="button" id="remove-image" class="secondary">সরাও</button></div><form id="chat-form" class="composer"><input id="image-input" type="file" accept="image/*" hidden><label class="image-pick" for="image-input">📷 ছবি বাছাই</label><textarea id="chat-input" rows="1" placeholder="এখানে লিখে পাঠাও…" aria-label="মেসেজ লিখুন"></textarea><button type="button" id="mic" class="secondary" aria-label="ভয়েস ইনপুট">🎙</button><button type="button" id="voice-chat-toggle" class="secondary" aria-pressed="false">🔊 কথা বলি</button><button type="submit" id="send">পাঠাও</button></form>
-<p class="note" id="status">মেসেজ লিখে পাঠাও অথবা মাইক্রোফোনে কথা বলো।</p></section>
+
 </main></div>
 <script>
 const form=document.getElementById('chat-form'),input=document.getElementById('chat-input'),chat=document.getElementById('chat'),status=document.getElementById('status'),mic=document.getElementById('mic'),language=document.getElementById('language'),send=document.getElementById('send');
