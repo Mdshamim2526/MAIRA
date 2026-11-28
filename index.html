@@ -137,8 +137,6 @@ function applyLanguageUI(){
  const t=uiText[language.value]||uiText["en-US"];
  document.querySelector('header p').textContent=t[0];
  document.getElementById('settings-toggle').textContent='⚙️ '+t[1];
- document.querySelector('.welcome h2').textContent=t[2];
- document.querySelector('.welcome p').textContent=t[3];
  document.querySelector('.settings-title').textContent=t[4];
  document.querySelector('label[for="image-input"]').textContent='📷 '+t[5];
  input.placeholder=t[6]; send.textContent=t[7]; mic.setAttribute('aria-label',t[8]);
@@ -172,7 +170,6 @@ document.getElementById('remove-image').addEventListener('click',()=>{if(selecte
 document.getElementById('home-voice').addEventListener('click',()=>document.getElementById('mic').click());
 document.getElementById('home-chat').addEventListener('click',()=>{document.getElementById('home-view').classList.add('hidden');document.getElementById('chat-view').classList.add('active');input.focus();});
 document.getElementById('back-home').addEventListener('click',()=>{document.getElementById('chat-view').classList.remove('active');document.getElementById('home-view').classList.remove('hidden');});
-document.getElementById('home-settings').addEventListener('click',openSettings);
 const settingsToggle=document.getElementById('settings-toggle'),settingsPanel=document.getElementById('settings-panel');
 function openSettings(){settingsPanel.classList.add('open');document.getElementById('drawer-backdrop').classList.add('open');settingsToggle.setAttribute('aria-expanded','true');}
 function closeSettings(){settingsPanel.classList.remove('open');document.getElementById('drawer-backdrop').classList.remove('open');settingsToggle.setAttribute('aria-expanded','false');}
