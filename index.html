@@ -16,10 +16,32 @@ main{flex:1;display:flex;flex-direction:column;gap:16px;padding:24px 0}.welcome{
 button{border:0;border-radius:13px;padding:0 15px;background:var(--accent);color:#17152a;font:inherit;font-weight:700;cursor:pointer}button.secondary{background:#303751;color:var(--text)}button:disabled{opacity:.5;cursor:not-allowed}.note{color:var(--muted);font-size:12px;text-align:center;margin:0;line-height:1.6}
 @media(max-width:560px){.app{padding:14px}.actions{grid-template-columns:1fr 1fr}.actions a:last-child{grid-column:1/-1}.welcome{padding:18px}.pill{font-size:11px}.composer{gap:6px}.composer button{padding:0 10px}}
 
+/* MAIRA Firebase authentication */
+main{display:none}
+.auth-shell{width:min(460px,100%);margin:28px auto;padding:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#29143f,#48205c)}
+.auth-shell h2{margin:0 0 8px}.auth-help{color:var(--muted);font-size:13px;line-height:1.6}
+.auth-tabs{display:flex;gap:8px;margin:16px 0}.auth-tabs button{flex:1;min-height:42px}.auth-tabs button[aria-pressed=true]{background:var(--mint);color:#281238}
+.auth-form{display:grid;gap:11px}.auth-form input{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#51296f;color:#fff;font:inherit}
+.auth-form button{min-height:44px}.auth-message{min-height:24px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.auth-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.auth-actions button{background:transparent;color:var(--mint);padding:7px 0;font-size:13px}
+#account-bar{display:none;align-items:center;gap:10px;margin-left:auto;font-size:12px;color:var(--muted)}#logout-button{padding:8px 10px}
 </style></head>
 <body><div class="app">
 <header><div class="logo" role="img" aria-label="MAIRA logo">M</div><div><h1>MAIRA</h1><p>তোমার বাংলা সহকারী</p></div><button type="button" class="settings-toggle" id="settings-toggle" aria-expanded="false" aria-controls="settings-panel">⚙️ সেটিংস</button></header>
 
+<section class="auth-shell" id="auth-shell" aria-labelledby="auth-title">
+ <h2 id="auth-title">MAIRA-তে স্বাগতম 💜</h2><p class="auth-help">ইমেইল দিয়ে প্রবেশ করো অথবা নতুন অ্যাকাউন্ট তৈরি করো।</p>
+ <div class="auth-tabs"><button type="button" id="login-tab" aria-pressed="true">লগইন</button><button type="button" id="signup-tab" aria-pressed="false">নতুন অ্যাকাউন্ট</button></div>
+ <form class="auth-form" id="auth-form">
+  <input id="auth-name" type="text" maxlength="60" autocomplete="name" placeholder="তোমার নাম (নতুন অ্যাকাউন্টের জন্য)" hidden>
+  <input id="auth-email" type="email" autocomplete="email" placeholder="ইমেইল ঠিকানা" required>
+  <input id="auth-password" type="password" autocomplete="current-password" minlength="6" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" required>
+  <button type="submit" id="auth-submit">লগইন</button>
+ </form>
+ <button type="button" id="google-login" class="secondary" style="width:100%;min-height:44px;margin-top:12px">Google দিয়ে চালিয়ে যাও</button>
+ <div class="auth-actions"><button type="button" id="reset-password">পাসওয়ার্ড ভুলে গেছ?</button></div>
+ <p class="auth-message" id="auth-message" role="status" aria-live="polite">Firebase লগইন প্রস্তুত।</p>
+</section>
+<div id="account-bar"><span id="account-email"></span><button type="button" id="logout-button">লগআউট</button></div>
 <main>
 <section class="welcome"><h2>হ্যালো! আমি MAIRA 💜</h2><p>MAIRA-র মূল ইন্টারফেস বাংলায় থাকবে। ভাষা নির্বাচন করে অন্য ভাষায় কথা বলার ইনপুট পরীক্ষা করতে পারো।</p></section>
 
@@ -105,5 +127,20 @@ document.getElementById('speak-test').addEventListener('click',()=>speak(languag
 form.addEventListener('submit',async e=>{e.preventDefault();const text=input.value.trim();if(!text)return;addMessage(text,'user');history.push({role:'user',content:text});input.value='';send.disabled=true;status.textContent='MAIRA উত্তর তৈরি করছে…';try{const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history,language:language.value})});const data=await response.json();if(!response.ok)throw new Error(data.error||'উত্তর পাওয়া যায়নি।');addMessage(data.answer,'bot');history.push({role:'assistant',content:data.answer});speak(data.answer);status.textContent='MAIRA উত্তর দিয়েছে।';}catch(err){addMessage(err.message,'bot');status.textContent='AI সংযোগে সমস্যা হয়েছে।';}finally{send.disabled=false;input.focus();}});
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SpeechRecognition){const recognition=new SpeechRecognition();recognition.interimResults=false;recognition.maxAlternatives=1;language.addEventListener('change',()=>recognition.lang=language.value);recognition.lang=language.value;mic.addEventListener('click',()=>{try{recognition.lang=language.value;recognition.start();status.textContent='শুনছি… নির্বাচিত ভাষায় বলো।';mic.disabled=true;}catch(e){status.textContent='মাইক্রোফোন চালু করা যায়নি। আবার চেষ্টা করো।';}});recognition.onresult=e=>{input.value=e.results[0][0].transcript;status.textContent='তোমার কথা লেখা হয়েছে। পাঠাতে চাপ দাও।';};recognition.onerror=e=>{status.textContent=e.error==='not-allowed'?'মাইক্রোফোনের অনুমতি দাও।':'ভয়েস ইনপুটে সমস্যা: '+e.error;};recognition.onend=()=>mic.disabled=false;}else{mic.disabled=true;status.textContent='এই ব্রাউজারে ভয়েস ইনপুট নেই। Chrome-এ চেষ্টা করো।';}
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,updateProfile,signOut,GoogleAuthProvider,signInWithPopup } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+const firebaseConfig={apiKey:"AIzaSyBQcr1Nu-dLoIFk7sSl8aaafqshL1ircpk",authDomain:"maira-3d4b0.firebaseapp.com",projectId:"maira-3d4b0",appId:"1:45890556471:web:bcb229bbf362e56bdfe5b2"};
+const authShell=document.getElementById("auth-shell"),main=document.querySelector("main"),accountBar=document.getElementById("account-bar"),message=document.getElementById("auth-message"),form=document.getElementById("auth-form"),nameField=document.getElementById("auth-name"),emailField=document.getElementById("auth-email"),passwordField=document.getElementById("auth-password"),submitButton=document.getElementById("auth-submit"),loginTab=document.getElementById("login-tab"),signupTab=document.getElementById("signup-tab");
+let mode="login",auth=null;
+function showMessage(t,err=false){message.textContent=t;message.style.color=err?"#ffb4c2":"var(--muted)";}
+function setMode(next){mode=next;const s=mode==="signup";nameField.hidden=!s;nameField.required=s;passwordField.autocomplete=s?"new-password":"current-password";submitButton.textContent=s?"অ্যাকাউন্ট তৈরি করো":"লগইন";loginTab.setAttribute("aria-pressed",String(!s));signupTab.setAttribute("aria-pressed",String(s));showMessage(s?"নতুন অ্যাকাউন্টের জন্য নাম, ইমেইল ও পাসওয়ার্ড দাও।":"ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করো।");}
+loginTab.addEventListener("click",()=>setMode("login"));signupTab.addEventListener("click",()=>setMode("signup"));
+try{const app=initializeApp(firebaseConfig);auth=getAuth(app);onAuthStateChanged(auth,user=>{const yes=!!user;authShell.style.display=yes?"none":"block";main.style.display=yes?"flex":"none";accountBar.style.display=yes?"flex":"none";if(user)document.getElementById("account-email").textContent=(user.displayName?user.displayName+" · ":"")+user.email;});}catch(e){showMessage("Firebase চালু করা যায়নি: "+e.message,true);}
+form.addEventListener("submit",async e=>{e.preventDefault();if(!auth){showMessage("Firebase সংযোগ নেই।",true);return;}submitButton.disabled=true;try{if(mode==="signup"){const cr=await createUserWithEmailAndPassword(auth,emailField.value.trim(),passwordField.value);const n=nameField.value.trim();if(n)await updateProfile(cr.user,{displayName:n});showMessage("অ্যাকাউন্ট তৈরি হয়েছে।");}else{await signInWithEmailAndPassword(auth,emailField.value.trim(),passwordField.value);showMessage("লগইন সফল হয়েছে।");}}catch(e){const m={"auth/email-already-in-use":"এই ইমেইলে অ্যাকাউন্ট আছে।","auth/invalid-email":"ইমেইল সঠিক নয়।","auth/weak-password":"পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।","auth/invalid-credential":"ইমেইল বা পাসওয়ার্ড মিলছে না।","auth/too-many-requests":"কিছুক্ষণ পরে আবার চেষ্টা করো।"};showMessage(m[e.code]||e.message,true);}finally{submitButton.disabled=false;}});
+document.getElementById("google-login").addEventListener("click",async()=>{if(!auth){showMessage("Firebase সংযোগ নেই।",true);return;}try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){showMessage(e.message,true);}});
+document.getElementById("reset-password").addEventListener("click",async()=>{if(!auth)return;const email=emailField.value.trim();if(!email){showMessage("আগে ইমেইল লিখো।",true);return;}try{await sendPasswordResetEmail(auth,email);showMessage("রিসেট লিংক ইমেইলে পাঠানো হয়েছে।");}catch(e){showMessage(e.message,true);}});
+document.getElementById("logout-button").addEventListener("click",async()=>{if(auth)try{await signOut(auth);}catch(e){showMessage(e.message,true);}});
 </script>
 </body></html>
