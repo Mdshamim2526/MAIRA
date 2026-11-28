@@ -27,6 +27,39 @@ main{display:none}
 .auth-form{display:grid;gap:11px}.auth-form input{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#51296f;color:#fff;font:inherit}
 .auth-form button{min-height:44px}.auth-message{min-height:24px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.auth-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.auth-actions button{background:transparent;color:var(--mint);padding:7px 0;font-size:13px}
 #account-bar{display:none;align-items:center;gap:10px;margin-left:auto;font-size:12px;color:var(--muted)}#logout-button{padding:8px 10px}
+
+/* MAIRA hero refresh */
+:root{--bg:#080d19;--panel:#101c30;--line:#28536d;--text:#f2fbff;--muted:#a9c6d8;--accent:#39dff2;--mint:#72f5df}
+body{background:radial-gradient(ellipse at 50% 18%,#153c58 0%,#0b1729 48%,#070b14 100%)}
+.logo{background:linear-gradient(140deg,#26d9ed,#465bd0);box-shadow:0 0 22px #27d9ed66}
+.maira-hero{min-height:420px;border:1px solid #28728b;border-radius:28px;background:radial-gradient(ellipse at 50% 42%,#174766 0%,#10263e 48%,#091526 82%);box-shadow:0 0 35px #20d5e533,inset 0 0 45px #3e83ff20}
+.maira-hero:before,.maira-hero:after{border-color:#55eaff77}
+.maira-hero:after{border-color:#8a9cff66}
+.maira-hero .avatar-glow{width:220px;height:220px;background:#20d9ee55;filter:blur(42px)}
+.maira-orbit{position:absolute;border:1px solid #55eaff88;border-radius:50%;transform:rotate(-25deg);width:270px;height:82px;z-index:1}
+.orbit-two{width:310px;height:105px;transform:rotate(28deg);border-color:#9c9cff66}
+.maira-robot{position:relative;z-index:2;width:210px;height:235px;display:flex;align-items:center;flex-direction:column;padding-top:28px;filter:drop-shadow(0 0 17px #27dff077);animation:mairaFloat 4s ease-in-out infinite}
+.robot-antenna{height:19px;width:4px;background:#9effff;position:relative;border-radius:4px;box-shadow:0 0 12px #42eaff}
+.robot-antenna:before{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:#cfffff;top:-7px;left:-4px;box-shadow:0 0 13px #28eaff}
+.robot-head{position:relative;width:145px;height:124px;margin-top:0;border-radius:48% 48% 43% 43%;background:linear-gradient(145deg,#d7ffff 0%,#62bfd3 25%,#23648d 68%,#102c53 100%);border:2px solid #9cffff;box-shadow:inset -12px -13px 20px #071b3b,inset 8px 7px 15px #fff9,0 0 24px #27dfff88}
+.robot-eyes{position:absolute;top:48px;left:28px;right:28px;display:flex;justify-content:space-between}
+.robot-eyes i{width:23px;height:15px;border-radius:50%;background:#06172b;box-shadow:0 0 10px #54faff,inset 0 0 5px #27e9ff}
+.robot-smile{position:absolute;top:83px;left:57px;width:30px;height:8px;border-bottom:3px solid #073354;border-radius:50%}
+.robot-ear{position:absolute;top:44px;width:12px;height:35px;border-radius:8px;background:linear-gradient(#8cffff,#287ca9);border:1px solid #b7ffff}
+.ear-left{left:-11px}.ear-right{right:-11px}
+.robot-neck{width:39px;height:18px;background:linear-gradient(90deg,#174a70,#b5ffff,#174a70)}
+.robot-body{width:165px;height:48px;border-radius:65% 65% 20% 20%;background:linear-gradient(100deg,#102d54,#45b8ca 50%,#172d58);border:1px solid #83faff;box-shadow:0 0 20px #25dfff66}
+.maira-hero-copy{position:absolute;z-index:3;top:20px;text-align:center}
+.maira-hero-copy small{letter-spacing:4px;font-size:10px;color:#80f5ff}
+.maira-hero-copy h2{font-size:20px;letter-spacing:2px;margin:6px 0;color:#f4ffff;text-shadow:0 0 14px #31dfff}
+.maira-hero-copy p{font-size:13px;margin:0;color:#c4e4f3}
+.maira-hero .avatar-caption{font-size:10px;letter-spacing:2px;color:#83fff1;bottom:13px}
+.home-shortcuts{gap:12px}
+.home-shortcuts button{min-height:72px;border:1px solid #28647b;background:linear-gradient(145deg,#122e47,#111a31);color:#eafaff;border-radius:17px;box-shadow:inset 0 1px #b2ffff22,0 5px 18px #0005;font-size:13px}
+.home-shortcuts button span{display:block;font-size:22px;color:#57efff;margin-bottom:5px}
+.welcome,.settings-panel,.language,.composer,.action{background:linear-gradient(135deg,#102a43,#17213b);border-color:#28536d}
+@media(max-width:420px){.maira-hero{min-height:370px}.maira-robot{transform:scale(.9)}.maira-hero-copy h2{font-size:17px}}
+
 </style></head>
 <body><div class="app">
 <header><div class="logo" role="img" aria-label="MAIRA logo">M</div><div><h1>MAIRA</h1><p>তোমার বাংলা সহকারী</p></div><button type="button" class="settings-toggle" id="settings-toggle" aria-expanded="false" aria-controls="settings-panel">⚙️ সেটিংস</button></header>
@@ -46,11 +79,14 @@ main{display:none}
 </section>
 <div id="account-bar"><span id="account-email"></span><button type="button" id="logout-button">লগআউট</button></div>
 <main>
-<section class="avatar-stage" aria-label="MAIRA holographic assistant">
- <div class="avatar-glow"></div><div class="avatar-person" aria-hidden="true">👩🏻‍🚀</div>
- <div class="avatar-caption">MAIRA · YOUR AI COMPANION</div>
+<section class="avatar-stage maira-hero" aria-label="MAIRA futuristic AI companion">
+ <div class="avatar-glow"></div>
+ <div class="maira-orbit orbit-one"></div><div class="maira-orbit orbit-two"></div>
+ <div class="maira-robot" aria-hidden="true"><div class="robot-antenna"></div><div class="robot-head"><div class="robot-eyes"><i></i><i></i></div><div class="robot-smile"></div><span class="robot-ear ear-left"></span><span class="robot-ear ear-right"></span></div><div class="robot-neck"></div><div class="robot-body"></div></div>
+ <div class="maira-hero-copy"><small>YOUR PERSONAL AI</small><h2>HELLO, I'M MAIRA</h2><p>তোমার নিজের AI সহকারী</p></div>
+ <div class="avatar-caption">● ONLINE · READY TO TALK</div>
 </section>
-<section class="home-shortcuts" aria-label="Quick actions"><button type="button" id="home-voice">🎙 Voice Assistant</button><button type="button" id="home-chat">💬 Open Chat</button><button type="button" id="home-settings">⚙️ Settings</button></section>
+<section class="home-shortcuts" aria-label="Quick actions"><button type="button" id="home-voice"><span>◉</span>Voice Assistant</button><button type="button" id="home-chat"><span>▤</span>Open Chat</button><button type="button" id="home-settings"><span>⚙</span>Settings</button></section>
 <section class="welcome"><h2>হ্যালো! আমি MAIRA 💜</h2><p>MAIRA-র মূল ইন্টারফেস বাংলায় থাকবে। ভাষা নির্বাচন করে অন্য ভাষায় কথা বলার ইনপুট পরীক্ষা করতে পারো।</p></section>
 
 <section class="settings-panel" id="settings-panel" hidden>
